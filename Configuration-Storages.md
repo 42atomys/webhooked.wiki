@@ -1,4 +1,4 @@
-## Redis
+# Redis
 
 Redis storage use the [Pub/Sub](https://redis.io/topics/pubsub) to send data on an event stream storage.
 
@@ -19,7 +19,7 @@ specs:
   channel: example-webhook
 ```
 
-## Postgresql
+# Postgresql
 
 Postgresql storage push data on a column of a configuration table in string format
 
