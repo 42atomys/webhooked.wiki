@@ -1,6 +1,6 @@
 # Redis
 
-Redis storage use the [Pub/Sub](https://redis.io/topics/pubsub) to send data on an event stream storage.
+Redis storage use List data type to send and store data on Redis storage.
 
 ```yaml
 type: redis
