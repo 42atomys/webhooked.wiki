@@ -15,8 +15,8 @@ specs:
   password: 'bar'
   # In which database do you want to store your data
   database: 0
-  # In which channel you want to send the data
-  channel: example-webhook
+  # The key where you want to send the data
+  key: example-webhook
 ```
 
 # Postgresql
