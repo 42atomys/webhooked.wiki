@@ -21,7 +21,7 @@ specs:
 
 # Postgresql
 
-Postgresql storage push data on a column of a configuration table in string format
+Postgresql storage push data on a column of a configuration table in string format. You can store data in `text` field or `jsonb` field.
 
 ```yaml
 type: postgresql
