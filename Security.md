@@ -8,14 +8,14 @@
   - header:
       inputs:
       - name: headerName
-        value: X-Gitlab-Token
+        value: X-Secret
   - compare:
       inputs:
       - name: first
         value: '{{ .Outputs.header.value }}'
       - name: second
         valueFrom:
-          envRef: GITLAB_WEBHOOK_TOKEN
+          envRef: FT_WEBHOOK_SECRET
   storage:
   - type: redis
     specs:
