@@ -16,13 +16,7 @@
       - name: second
         valueFrom:
           envRef: FT_WEBHOOK_SECRET
-  storage:
-  - type: redis
-    specs:
-      host: localhost
-      port: '6379'
-      database: 0
-      key: 42
+  storage: []
 ```
 
 ## Github
@@ -49,13 +43,7 @@
         value: '{{ .Outputs.headerSignature.value }}'
       - name: second
         value: 'sha256={{ .Outputs.signature.value }}'
-  storage:
-  - type: redis
-    specs:
-      host: localhost
-      port: '6379'
-      database: 0
-      key: github
+  storage: []
 ```
 
 ## Gitlab
@@ -74,11 +62,5 @@
       - name: second
         valueFrom:
           envRef: GITLAB_WEBHOOK_TOKEN
-  storage:
-  - type: redis
-    specs:
-      host: localhost
-      port: '6379'
-      database: 0
-      key: gitlab
+  storage: []
 ```
