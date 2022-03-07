@@ -35,3 +35,26 @@ specs:
   data_field: 'raw_data'
 ```
 * Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable
+
+# RabbitMQ
+
+RabbitMQ storage push data on a queue in string format.
+
+```yaml
+type: rabbitmq
+specs:
+  # Database URL of your RabbitMQ Server
+  database_url: 'amqp://user:password@rabbitmq.default.svc.cluster.local:5672/' # VALUABLE*
+  # In which queue you want to store the data
+  queue_name: 'webhooks_deliveries'
+  # For some options you can look the official documentation**
+  durable: false
+  delete_when_unused: false
+  exclusive: false
+  no_wait: false
+  mandatory: false
+  immediate: false
+  exchange: ""
+```
+* Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable
+* **Official documentation of RabbitMQ https://www.rabbitmq.com/documentation.html
