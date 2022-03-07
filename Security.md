@@ -59,3 +59,26 @@
 ```
 
 ## Gitlab
+```yaml
+- name: gitlab
+  entrypointUrl: /webhooks/gitlab
+  security:
+  - header:
+      inputs:
+      - name: headerName
+        value: X-Gitlab-Token
+  - compare:
+      inputs:
+      - name: first
+        value: '{{ .Outputs.header.value }}'
+      - name: second
+        valueFrom:
+          envRef: GITLAB_WEBHOOK_TOKEN
+  storage:
+  - type: redis
+    specs:
+      host: localhost
+      port: '6379'
+      database: 0
+      key: gitlab
+```
