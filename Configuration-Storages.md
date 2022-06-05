@@ -1,0 +1,1 @@
+Moved to [https://github.com/42Atomys/webhooked/wiki/Storages](https://github.com/42Atomys/webhooked/wiki/Storages)
