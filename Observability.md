@@ -1,3 +1,5 @@
+_Introduced in 0.5_
+
 If you want to track your webhooks and monitor their reception, you can do so with the Observability module.
 
 ## Prometheus
