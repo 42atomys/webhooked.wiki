@@ -1,3 +1,6 @@
+_Introduced in 0.4_
+
+
 # Built-ins
 
 ## 42School
