@@ -1,6 +1,6 @@
 _Introduced in 0.6_
 
-One of the most useful bricks of Webhooked is perhaps this one. Formatting allows you to define the entire format of the data you will send to your storages. Globally or by storage.
+One of the most useful bricks of Webhooked is perhaps this one. Formatting allows you to define the entire format of the data you will send to your storage. Globally or by storage.
 
 > Formatting use internally the [go/template](https://pkg.go.dev/text/template).
 
@@ -28,9 +28,21 @@ formatting:
 | `formatting.templatePath`   | string | Path of the template file                                  | `''`    |
 | `formatting.templateString` | string | Your template as string directly on the configuration file | `''`    |
 
+**NOTE:** You can use one of the two fields. When `templateString` and `templatePath` are both configured, `templateString` takes the priority over `templatePath`
+
 ## Variables
 
-_TODO_
+Certaines informations sont envoyer lors du rendu du template. Vous trouverez ci-dessous les données envoyés et accessible
+
+| Variable   | Type                                                                                                                                          | Description                                               | Note                                                                       |
+|------------|-----------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|----------------------------------------------------------------------------|
+| `.Request` | [`*http.Request`](https://pkg.go.dev/net/http#Request)                                                                                        | Request of the received webhook.                          |                                                                            |
+| `.Payload` | `string`                                                                                                                                      | Body of the request serialized as string (called Payload) |                                                                            |
+| `.Spec`    | [`*config.WebhookSpec`](https://github.com/42Atomys/webhooked/blob/073e41d4ee19d0797a0925365e6e6ceb688809c5/internal/config/structs.go#L29)   | Spec of the current webhook defined in the configuration  | Only the following field(s) are accessible : <br>`Name`, `.EntrypointURL`  |
+| `.Storage` | [`*config.StorageSpec`](https://github.com/42Atomys/webhooked/blob/073e41d4ee19d0797a0925365e6e6ceb688809c5/internal/config/structs.go#L76)   | Spec of the current storage defined in the configuration  | Only the following field(s) are accessible :<br>`Type`                     |
+| `.Config`  | [`*config.Configuration`](https://github.com/42Atomys/webhooked/blob/073e41d4ee19d0797a0925365e6e6ceb688809c5/internal/config/structs.go#L10) | Global configuration (reflection of your config file)     |                                                                            |
+
+**NOTE** : Sensitive data such as webhook specifications and storage credentials are not accessible to protect your data.
 
 ## Functions
 
