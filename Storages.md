@@ -1,6 +1,6 @@
 # Redis
 
-Redis storage use List data type to send and store data on Redis storage.
+Redis storage uses the List data type to send and store data on Redis storage.
 
 ```yaml
 type: redis
@@ -22,16 +22,16 @@ specs:
 
 # Postgresql
 
-Postgresql storage push data on a column of a configuration table in string format. You can store data in `text` field or `jsonb` field.
+Postgresql storage push data on a column of a configuration table in string format. You can store data in the `text` field or `jsonb` field.
 
 ```yaml
 type: postgresql
 specs:
   # Database URL of your Postgres Server
   database_url: 'postgresql://user:password@postgres.default.svc.cluster.local:5432/database' # VALUABLE*
-  # In which table you want to store the data
+  # In which table do you want to store the data
   table_name: 'webhooks_deliveries'
-  # In which column you want to store the data (data is send in string format on this field)
+  # In which column do you want to store the data (data is sent in string format on this field)
   data_field: 'raw_data'
 ```
 * Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable
