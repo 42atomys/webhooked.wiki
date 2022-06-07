@@ -2,7 +2,7 @@ _Introduced in 0.6_
 
 One of the most useful bricks of Webhooked is perhaps this one. Formatting allows you to define the entire format of the data you will send to your storage. Globally or by storage.
 
-> Formatting use internally the [go/template](https://pkg.go.dev/text/template).
+> Formatting use internally the [go-template](https://pkg.go.dev/text/template).
 
 **⚠ This is an advanced feature ⚠**
 
@@ -42,8 +42,61 @@ Certaines informations sont envoyer lors du rendu du template. Vous trouverez ci
 | `.Storage` | [`*config.StorageSpec`](https://github.com/42Atomys/webhooked/blob/073e41d4ee19d0797a0925365e6e6ceb688809c5/internal/config/structs.go#L76)   | Spec of the current storage defined in the configuration  | Only the following field(s) are accessible :<br>`Type`                     |
 | `.Config`  | [`*config.Configuration`](https://github.com/42Atomys/webhooked/blob/073e41d4ee19d0797a0925365e6e6ceb688809c5/internal/config/structs.go#L10) | Global configuration (reflection of your config file)     |                                                                            |
 
-**NOTE** : Sensitive data such as webhook specifications and storage credentials are not accessible to protect your data.
+**NOTE**: Sensitive data such as webhook specifications and storage credentials are not accessible to protect your data.
 
 ## Functions
 
-_TODO_
+Functions are utilities that you can use or not to make your template dynamic or extract data such as headers simply. As this module uses [go-template](https://pkg.go.dev/text/template), you have access to the functions of the package available here: [go-template#Functions](https://pkg.go.dev/text/template#hdr-Functions).
+
+
+| Function       | Return type   | Description                                                            | Example                                                |
+|----------------|---------------|------------------------------------------------------------------------|--------------------------------------------------------|
+| `default`      | `interface{}` | Returns the default value if the given value is empty                  | `{{ nullableObject \| default "defaultValue" }}`       |
+| `empty`        | `bool`        | Returns true if the given value is empty                               | `{{ if empty "" }} -- block -- {{ end }}`              |
+| `coalesce`     | `interface{}` | Returns the first value not empty in the given list.                   | `{{ coalesce "", "awesome" }}`                         |
+| `toJson`       | `string`      | Returns the given value as a JSON string                               | `{ "current_spec": {{ toJson .Spec }} }`               |
+| `toPrettyJson` | `string`      | Returns the given value as a pretty JSON string indented by two spaces | `{ "current_spec": {{ toPrettyJson .Spec }} }`         |
+| `ternary`      | `interface{}` | Works as ternary condition in any language                             | `{{ condition \| ternary "isTrue" "isFalse" }}`        |
+| `getHeader`    | `string`      | Returns the value of the given header if present                       | `{{ .Request.Header \| getHeader "X-Forwarded-For" }}` |
+
+**NOTE**: `interface{}` mean you can give any type (string, int, float, complex, bool, ...) and have the same type in return
+
+## Example
+
+Here is a concrete example that you can test at home via the webhooked binary
+
+**configuration file**
+```yaml
+apiVersion: v1alpha1
+specs:
+- name: demo
+  entrypointUrl: /demo
+  formatting:
+    templateString: |
+      {
+        "specName": "{{ .Spec.Name }}",
+        "metadata": {
+          "contentType": "{{ .Request.Header | getHeader "Content-Type" }}",
+          "deliveryID": "{{ .Request.Header | getHeader "X-Delivery" | default "unknown" }}"
+        },
+        "payload": {{ .Payload }}
+      }
+  storage: # { ... } Define your storage
+```
+
+Now you need to send a fake payload from webhook to webhooked with the following command
+```sh
+curl -H 'X-Delivery: b4b5970f-b57e-4b28-8f42-162a90a2651b' -XPOST 'http://127.0.0.1:8080/v1alpha1/demo' -d '{ "data": 123 }'
+```
+
+The data sent to your storage will correspond to your template in a sublime way
+```json
+{
+  "specName": "demo",
+  "metadata": {
+    "contentType": "application/x-www-form-urlencoded",
+    "deliveryID": "b4b5970f-b57e-4b28-8f42-162a90a2651b"
+  },
+  "payload": { "data": 123 }
+}
+```
