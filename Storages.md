@@ -30,9 +30,9 @@ specs:
   # Database URL of your Postgres Server
   databaseUrl: 'postgresql://user:password@postgres.default.svc.cluster.local:5432/database' # VALUABLE*
   # In which table do you want to store the data
-  table_name: 'webhooks_deliveries'
+  tableName: 'webhooks_deliveries'
   # In which column do you want to store the data (data is sent in string format on this field)
-  data_field: 'raw_data'
+  dataField: 'raw_data'
 ```
 * Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable
 
@@ -46,12 +46,12 @@ specs:
   # Database URL of your RabbitMQ Server
   databaseUrl: 'amqp://user:password@rabbitmq.default.svc.cluster.local:5672/' # VALUABLE*
   # In which queue you want to store the data
-  queue_name: 'webhooks_deliveries'
+  queueName: 'webhooks_deliveries'
   # For some options you can look the official documentation**
   durable: false
-  delete_when_unused: false
+  deleteWhenUnused: false
   exclusive: false
-  no_wait: false
+  noWait: false
   mandatory: false
   immediate: false
   exchange: ""
