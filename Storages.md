@@ -28,7 +28,7 @@ Postgresql storage push data on a column of a configuration table in string form
 type: postgresql
 specs:
   # Database URL of your Postgres Server
-  database_url: 'postgresql://user:password@postgres.default.svc.cluster.local:5432/database' # VALUABLE*
+  databaseUrl: 'postgresql://user:password@postgres.default.svc.cluster.local:5432/database' # VALUABLE*
   # In which table do you want to store the data
   table_name: 'webhooks_deliveries'
   # In which column do you want to store the data (data is sent in string format on this field)
@@ -44,7 +44,7 @@ RabbitMQ storage push data on a queue in string format.
 type: rabbitmq
 specs:
   # Database URL of your RabbitMQ Server
-  database_url: 'amqp://user:password@rabbitmq.default.svc.cluster.local:5672/' # VALUABLE*
+  databaseUrl: 'amqp://user:password@rabbitmq.default.svc.cluster.local:5672/' # VALUABLE*
   # In which queue you want to store the data
   queue_name: 'webhooks_deliveries'
   # For some options you can look the official documentation**
