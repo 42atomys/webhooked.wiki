@@ -55,9 +55,29 @@ Functions are utilities that you can use or not to make your template dynamic or
 | `empty`        | `bool`        | Returns true if the given value is empty                               | `{{ if empty "" }} -- block -- {{ end }}`              |
 | `coalesce`     | `interface{}` | Returns the first value not empty in the given list.                   | `{{ coalesce "", "awesome" }}`                         |
 | `toJson`       | `string`      | Returns the given value as a JSON string                               | `{ "current_spec": {{ toJson .Spec }} }`               |
+| `fromJson`       | `map[string]interface{}`      | Returns the given value as a Go map object           | `{ "payload": {{ fromJson(.Payload) }} }`              |
 | `toPrettyJson` | `string`      | Returns the given value as a pretty JSON string indented by two spaces | `{ "current_spec": {{ toPrettyJson .Spec }} }`         |
 | `ternary`      | `interface{}` | Works as ternary condition in any language                             | `{{ condition \| ternary "isTrue" "isFalse" }}`        |
 | `getHeader`    | `string`      | Returns the value of the given header if present                       | `{{ .Request.Header \| getHeader "X-Forwarded-For" }}` |
+| `formatTime`   | `string`      | Returns the given time formatted with the given format                 | `{{ .Now \| formatTime "" "2006-01-02" }}`             |
+| `parseTime`    | `time.Time`   | Returns the given time parsed with the given format                    | `{{ "2006-01-02" \| parseTime "2006-01-02" }}`         |
+| `toString`     | `string`      | Returns the given value as a string                                    | `{{ 123 \| toString }}`                                |
+| `toInt`        | `int`         | Returns the given value as an integer                                  | `{{ "123" \| toInt }}`                                 |
+| `toFloat`      | `float64`     | Returns the given value as a float                                     | `{{ "123.45" \| toFloat }}`                            |
+| `toBool`       | `bool`        | Returns the given value as a boolean                                   | `{{ "true" \| toBool }}`                               |
+| `isNumber`     | `bool`        | Returns true if the given value is a number                            | `{{ "123" \| isNumber }}`                              |
+| `isString`     | `bool`        | Returns true if the given value is a string                            | `{{ "123" \| isString }}`                              |
+| `isBool`       | `bool`        | Returns true if the given value is a boolean                           | `{{ "true" \| isBool }}`                               |
+| `isNull`       | `bool`        | Returns true if the given value is null                                | `{{ null \| isNull }}`                                 |
+| `add`          | `interface{}` | Returns the sum of the given values                                    | `{{ 1 \| add 2 }}`                                     |
+| `sub`          | `interface{}` | Returns the difference of the given values                             | `{{ 1 \| sub 2 }}`                                     |
+| `mul`          | `interface{}` | Returns the product of the given values                                | `{{ 1 \| mul 2 }}`                                     |
+| `div`          | `interface{}` | Returns the quotient of the given values                               | `{{ 1 \| div 2 }}`                                     |
+| `mod`          | `interface{}` | Returns the remainder of the given values                              | `{{ 1 \| mod 2 }}`                                     |
+| `pow`          | `interface{}` | Returns the power of the given values                                  | `{{ 1 \| pow 2 }}`                                     |
+| `max`          | `interface{}` | Returns the maximum of the given values                                | `{{ 1 \| max 2 }}`                                     |
+| `min`          | `interface{}` | Returns the minimum of the given values                                | `{{ 1 \| min 2 }}`                                     |
+| `sqrt`         | `interface{}` | Returns the square root of the given value                             | `{{ 4 \| sqrt }}`                                      |
 
 **NOTE**: `interface{}` mean you can give any type (string, int, float, complex, bool, ...) and have the same type in return
 
