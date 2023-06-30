@@ -18,7 +18,7 @@ specs:
   # The key where you want to send the data
   key: example-webhook
 ```
-* Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable
+* Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable:-An-Extensible-Data-Retrieval-Module
 
 # Postgresql
 
@@ -38,7 +38,7 @@ specs:
   # Use the formatting feature to build your query. Will be turned on by default in 1.0.0
   useFormattingToPerformQuery: true
 ```
-* Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable
+* Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable:-An-Extensible-Data-Retrieval-Module
 
 # RabbitMQ
 
@@ -60,5 +60,5 @@ specs:
   immediate: false
   exchange: ""
 ```
-* Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable
+* Valuable gives you a multitude of options to choose from. Explanations here: https://github.com/42Atomys/webhooked/wiki/Valuable:-An-Extensible-Data-Retrieval-Module
 * **Official documentation of RabbitMQ https://www.rabbitmq.com/documentation.html
