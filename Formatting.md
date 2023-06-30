@@ -78,6 +78,7 @@ Functions are utilities that you can use or not to make your template dynamic or
 | `max`          | `float64`                | Returns the maximum of the given values                                | `{{ 1 \| max 2 }}`                                     |
 | `min`          | `float64`                | Returns the minimum of the given values                                | `{{ 1 \| min 2 }}`                                     |
 | `sqrt`         | `float64`                | Returns the square root of the given value                             | `{{ 4 \| sqrt }}`                                      |
+
 **NOTE**: `interface{}` mean you can give any type (string, int, float, complex, bool, ...) and have the same type in return
 
 ## Example
