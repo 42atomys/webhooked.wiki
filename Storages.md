@@ -25,7 +25,7 @@ specs:
 Postgresql storage push data on a column of a configuration table in string format. You can store data in the `text` field or `jsonb` field.
 
 ```yaml
-type: postgresql
+type: postgres
 specs:
   # Database URL of your Postgres Server
   databaseUrl: 'postgresql://user:password@postgres.default.svc.cluster.local:5432/database' # VALUABLE*
